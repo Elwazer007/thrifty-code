@@ -1,0 +1,9 @@
+{
+  "bugfix": "parseCsvLine in src/csv.js breaks on quoted fields. Fix it so that commas inside double-quoted fields are kept, a doubled quote (\"\") inside a quoted field becomes one quote, and empty fields are preserved. Run the tests with: node --test",
+  "feature": "Add coupon support to total() in src/cart.js through a new option: coupon: { percent, minSubtotal }. percent is 1-100; minSubtotal defaults to 0. The coupon applies only when the subtotal is at least minSubtotal. Round the discount amount to the nearest cent. The free-shipping check must use the discounted subtotal. Throw a RangeError if percent is not a number from 1 to 100. An empty cart still totals 0. Existing behaviour must not change. Run the tests with: node --test",
+  "refactor": "src/users.js and src/orders.js duplicate their name and email validation. Move the shared validation into a new file src/validate.js and use it from both. Do not change any behaviour, including error types and messages. Run the tests with: node --test",
+  "tests": "Write thorough tests for parseDuration in a new file test/duration.test.js, using node:test. Do not change anything in src. Run the tests with: node --test",
+  "question": "Without changing any files, answer this: with the default options, what does total() in src/cart.js return for a cart whose subtotal is exactly 5000 cents, and why? Which one-character-class change would make an order of exactly 5000 ship free? Keep it under 120 words.",
+  "bulky": "Run the full test suite with: node --test. Its output is long. Tell me which case fails, with the expected and actual values. Do not change any files.",
+  "hard": "Customers sometimes withdraw more than their balance when requests to withdraw() in src/wallet.js overlap in the same process. Find the root cause and fix it, keeping the function signature, return value and error message."
+}

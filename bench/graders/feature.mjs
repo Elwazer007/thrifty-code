@@ -1,0 +1,10 @@
+import test from "node:test"; import assert from "node:assert/strict";
+const { total } = await import(process.env.RUN_DIR + "/src/cart.js");
+const c = (price, qty = 1) => [{ price, qty }];
+test("applies", () => assert.equal(total(c(10000), { coupon: { percent: 10 } }), 9000));
+test("shipping uses discounted", () => assert.equal(total(c(5200), { coupon: { percent: 10 } }), 5180));
+test("minimum inclusive", () => assert.equal(total(c(6000), { coupon: { percent: 10, minSubtotal: 6000 } }), 5400));
+test("below minimum", () => assert.equal(total(c(5999), { coupon: { percent: 10, minSubtotal: 6000 } }), 5999));
+test("rounds discount", () => assert.equal(total(c(10005), { coupon: { percent: 10 } }), 9004));
+test("invalid", () => { for (const percent of [0, 101, "10", NaN]) assert.throws(() => total(c(100), { coupon: { percent } }), RangeError); });
+test("unchanged", () => { assert.equal(total([]), 0); assert.equal(total([], { coupon: { percent: 10 } }), 0); assert.equal(total(c(5000)), 5500); });
