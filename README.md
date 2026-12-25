@@ -12,12 +12,19 @@ It works with your existing Claude login, plan or API key. Your normal `claude` 
 
 You need [Claude Code](https://code.claude.com/docs) and Node.js 20.11 or newer, on macOS or Linux. Windows is untested.
 
+Try it without installing:
+
 ```bash
-git clone https://github.com/Elwazer007/thrifty-code.git
-npm install -g ./thrifty-code
+npx thrifty-code
 ```
 
-Keep the folder: the command runs from it. To remove it, run `npm uninstall -g thrifty-code` and delete `~/.thrifty-code`.
+Or install it:
+
+```bash
+npm install -g thrifty-code
+```
+
+To remove it, run `npm uninstall -g thrifty-code` and delete `~/.thrifty-code`.
 
 ## Use
 
@@ -57,6 +64,7 @@ It can also cost **more**. Before the rules were tuned, one hard task cost $0.55
 Try it yourself. This uses your own Claude usage, about $1.10 at API prices:
 
 ```bash
+git clone https://github.com/Elwazer007/thrifty-code.git
 cd thrifty-code && npm run bench
 ```
 
