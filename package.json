@@ -1,16 +1,32 @@
 {
   "name": "thrifty-code",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Unofficial saving mode for Claude Code: Sonnet leads, Haiku runs full test suites, Opus takes the hard problems, and the status bar estimates what you saved.",
   "license": "MIT",
   "author": "Elwazer007",
-  "repository": { "type": "git", "url": "git+https://github.com/Elwazer007/thrifty-code.git" },
-  "bin": { "thrifty-code": "bin/thrifty-code.js" },
-  "files": ["bin", "lib", "config"],
-  "engines": { "node": ">=20.11" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Elwazer007/thrifty-code.git"
+  },
+  "bin": {
+    "thrifty-code": "bin/thrifty-code.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "config"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
   "scripts": {
     "test": "node --test test/guard.test.js test/savings.test.js test/launcher.test.js && node bench/selfcheck.mjs",
     "bench": "node bench/run.mjs"
   },
-  "keywords": ["claude-code", "cost", "tokens", "model-routing"]
+  "keywords": [
+    "claude-code",
+    "cost",
+    "tokens",
+    "model-routing"
+  ]
 }
