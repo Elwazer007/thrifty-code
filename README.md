@@ -51,18 +51,20 @@ For sensitive work, such as login, payments or permissions, use normal Claude Co
 
 ## Does it save?
 
-One run of each, so treat these as examples, not promises. Costs are at API list prices.
+Treat these as examples, not promises. Costs are at API list prices.
 
 | Work | All Opus | thrifty-code | Result |
 |---|---|---|---|
-| 7 small tasks in [`bench/`](bench) | $0.74, 152s | $0.38, 129s | 7/7 passed in both |
-| A 12-task feature in a real web app* | $3.45, 533s | $1.83, 517s | Both passed the same 19 browser checks |
+| 7 small tasks in [`bench/`](bench), median of 3 rounds with 0.1.2 | $0.74, 160s | $0.35, 146s | 21/21 passed in both |
+| A 12-task feature in a real web app, one run* | $3.45, 533s | $1.83, 517s | Both passed the same 19 browser checks |
+
+The small tasks cost 52% to 59% less in each round.
 
 \* Run with the version of this tool before it was packaged, with the same rules. The Opus version was a little better: it wrote more tests and handled two edge cases that Sonnet missed.
 
 It can also cost **more**. Before the rules were tuned, one hard task cost $0.55 instead of $0.40, because the models repeated each other's work.
 
-Try it yourself. This uses your own Claude usage, about $1.10 at API prices:
+Try it yourself. This uses your own Claude usage, about $1.10 at API prices per round (`npm run bench -- --reps 3` runs three):
 
 ```bash
 git clone https://github.com/Elwazer007/thrifty-code.git
