@@ -1,6 +1,6 @@
 {
   "name": "thrifty-code",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Unofficial saving mode for Claude Code: Sonnet leads, Haiku runs full test suites, Opus takes the hard problems, and the status bar estimates what you saved.",
   "license": "MIT",
   "author": "Elwazer007",
