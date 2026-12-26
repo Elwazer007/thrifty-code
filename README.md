@@ -3,7 +3,7 @@
 An unofficial saving mode for [Claude Code](https://code.claude.com/docs). It uses a cheaper model for most of the work, and shows an estimate of what you saved in the status bar:
 
 ```
-Sonnet 5.6 | Sonnet 86% + Haiku 14% | API value $0.12 vs ~$0.30 all-Opus | ~59% less
+Sonnet 5.6 | ctx 12% | 5h 18% 7d 42% | Sonnet 86% + Haiku 14% | API value $0.12 vs ~$0.30 all-Opus | ~59% less
 ```
 
 It works with your existing Claude login, plan or API key. Your normal `claude` command doesn't change.
@@ -40,9 +40,10 @@ thrifty-code stats      # today and the last 7 days
 |---|---|
 | **Sonnet** | Leads the session and does most of the work |
 | **Haiku** (`quick` agent) | Runs full test suites and reads bulky output, then reports only what matters |
+| **Haiku** (`Explore` agent) | Answers questions about how code works across several files |
 | **Opus** (`expert` agent) | Hard bugs, after Sonnet's own fix has failed, or when you ask |
 
-- Sonnet decides when to call the other two, following the short rules in [`config/rules.md`](config/rules.md).
+- Sonnet decides when to call the others, following the short rules in [`config/rules.md`](config/rules.md).
 - One rule is enforced: a hook stops Sonnet from running a full test suite itself, so that output goes to Haiku. Single test files are allowed.
 - Everything is passed to that one session. Your Claude settings files aren't edited, and your usual permission prompts stay on.
 
@@ -78,7 +79,7 @@ Results from other people are welcome, good or bad. Please open an issue.
 
 ## Limits
 
-- It replaces your own status line during its sessions.
+- It replaces your own status line during its sessions. `ctx` is how full the conversation is, and `5h` and `7d` are your plan limits, when Claude Code reports them. It suggests `/compact` at 50%; set `THRIFTY_COMPACT_AT` to change that.
 - It uses `--settings`, `--agents` and `--append-system-prompt`, so you can't pass those yourself. Your normal settings files still load.
 - The test hook recognises common commands, such as `npm test`, `pytest` and `go test ./...`. It won't catch every custom script.
 

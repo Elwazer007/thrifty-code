@@ -8,7 +8,7 @@ function withFakeClaude(t, args, exit = 0) {
 test("passes the setup and the user's options to claude, and returns its exit code", (t) => {
   const r = withFakeClaude(t, ["-p", "it's $HOME"], 3), a = JSON.parse(r.stdout); assert.equal(r.status, 3);
   assert.deepEqual(a.slice(0, 2), ["--model", "sonnet"]); assert.deepEqual(a.slice(-2), ["-p", "it's $HOME"]);
-  assert.deepEqual(Object.keys(JSON.parse(a[a.indexOf("--agents") + 1])), ["quick", "expert"]);
+  assert.deepEqual(Object.keys(JSON.parse(a[a.indexOf("--agents") + 1])), ["quick", "expert", "Explore"]);
   const s = JSON.parse(a[a.indexOf("--settings") + 1]);
   for (const c of [s.statusLine, s.hooks.SessionStart[0].hooks[0], s.hooks.PreToolUse[0].hooks[0]]) assert.equal(spawnSync("sh", ["-c", c.command], { input: "{}" }).status, 0, c.command);
 });

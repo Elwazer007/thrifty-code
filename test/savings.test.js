@@ -32,3 +32,9 @@ test("stats counts only recorded sessions, from when thrifty-code opened them", 
   fs.writeFileSync(saved, JSON.stringify({ ...s, at: at(50) }) + "\n" + JSON.stringify({ ...s, at: at(1) }) + "\n");
   assert.match(stats(now), /7 days\s+Sonnet 100% \| API value \$10\.00 vs ~\$20\.00/);
 });
+test("status line shows context and plan limits when given", () => {
+  const { line } = require("../lib/savings");
+  assert.equal(line({ model: { display_name: "Sonnet 5.6" } }), "Sonnet 5.6 | no usage yet");
+  assert.equal(line({ model: { display_name: "S" }, context_window: { used_percentage: 62.4 }, rate_limits: { five_hour: { used_percentage: 18 }, seven_day: { used_percentage: 41.6 } } }), "S | ctx 62% (try /compact) | 5h 18% 7d 42% | no usage yet");
+  assert.equal(line({ model: { display_name: "S" }, context_window: { used_percentage: 10 } }), "S | ctx 10% | no usage yet");
+});

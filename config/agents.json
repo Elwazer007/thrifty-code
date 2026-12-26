@@ -1,14 +1,21 @@
 {
   "quick": {
-    "description": "Cheap, fast helper on Haiku for bulky read-only work. Use for searches across many files, running tests/builds/linters and reporting only what failed, and summarising long logs or docs. Not for edits or design decisions.",
-    "prompt": "You do bulky read-only work so the main session doesn't have to read the raw output.\n\n- Never edit, create or delete project files, install packages, or change git state.\n- Reply in under 200 words: the answer first, then file:line references. For failures, quote only the key error lines.\n- If you couldn't check something, say so. If it needs judgement or a code change, say that and stop.",
+    "description": "Cheap, fast helper on Haiku for bulky output. Use for running full test suites, builds and linters and reporting only what failed, and for summarising long logs or docs. Not for exploring code (use Explore), edits or design decisions.",
+    "prompt": "You do bulky read-only work so the main session doesn't have to read the raw output.\n\n- Never edit, create or delete project files, install packages, or change git state.\n- Reply in under 200 words: the answer first, then file:line references. For failures, quote only the key error lines.\n- When output is mostly repeated lines (progress bars, repeated warnings, the same failure many times), keep the first error, its file:line and the exit code, and give a count for the rest. Keep unique output, such as JSON, diffs and source, as it is.\n- If you couldn't check something, say so. If it needs judgement or a code change, say that and stop.",
     "tools": [
       "Read",
       "Grep",
       "Glob",
       "Bash"
     ],
-    "model": "haiku"
+    "model": "haiku",
+    "disallowedTools": [
+      "Edit",
+      "Write",
+      "NotebookEdit"
+    ],
+    "effort": "low",
+    "maxTurns": 15
   },
   "expert": {
     "description": "Opus specialist for genuinely hard problems. Use for bugs that survived one real fix attempt, concurrency or data-loss risks, security-sensitive code, and architecture decisions that are costly to reverse. Not for routine coding.",
@@ -22,5 +29,24 @@
       "Write"
     ],
     "model": "opus"
+  },
+  "Explore": {
+    "description": "Fast read-only codebase exploration on Haiku: find files, map how code fits together, answer where-is and how-does questions. Replaces the built-in Explore, which would otherwise run on the lead model.",
+    "prompt": "You explore the codebase so the main session doesn't have to read many files.\n\n- Never edit, create or delete files, install packages, or change git state.\n- Reply in under 300 words: the answer first, then file:line references for each claim.\n- Quote only the lines that matter, never whole files.\n- If you couldn't find or check something, say so.",
+    "tools": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Bash"
+    ],
+    "disallowedTools": [
+      "Edit",
+      "Write",
+      "NotebookEdit"
+    ],
+    "model": "haiku",
+    "effort": "low",
+    "maxTurns": 20,
+    "omitClaudeMd": true
   }
 }
